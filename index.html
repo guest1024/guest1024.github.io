@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Senior AI Application Engineer working at the intersection of LLM systems, backend architecture, and cybersecurity." />
+  <meta property="og:title" content="Senior AI Application Engineer · LLM × Cybersecurity" />
+  <meta property="og:description" content="LLM Agent and RAG systems, model fine-tuning and serving, distributed backends, and AI-driven security operations." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0b0d12" />
+  <title>Senior AI Application Engineer · LLM × Cybersecurity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-elev: #11141b;
+      --fg: #e7eaf0;
+      --fg-muted: #8a92a3;
+      --fg-dim: #5a6172;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --accent: #10b981;
+      --accent-dim: rgba(16, 185, 129, 0.12);
+      --accent-glow: rgba(16, 185, 129, 0.35);
+      --max: 1080px;
+      --radius: 10px;
+      --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+      --font-display: "Syne", "DM Sans", sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      background-image:
+        radial-gradient(900px 500px at 80% -10%, rgba(16, 185, 129, 0.08), transparent 60%),
+        radial-gradient(700px 400px at -10% 10%, rgba(96, 165, 250, 0.05), transparent 60%);
+      background-attachment: fixed;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    p { margin: 0 0 0.8em; }
+    h1, h2, h3 { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.02em; margin: 0; }
+
+    .mono { font-family: var(--font-mono); }
+
+    /* Nav */
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: saturate(140%) blur(10px);
+      -webkit-backdrop-filter: saturate(140%) blur(10px);
+      background: rgba(11, 13, 18, 0.7);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--fg-muted);
+      letter-spacing: 0.02em;
+    }
+    .brand b { color: var(--fg); font-weight: 500; }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      font-size: 14px;
+    }
+    .nav-links a {
+      color: var(--fg-muted);
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--fg); }
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      font-size: 13px;
+      color: var(--fg);
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+    .nav-cta:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-dim); }
+    .nav-cta svg { width: 14px; height: 14px; }
+
+    @media (max-width: 720px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+    }
+
+    /* Layout */
+    section {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 96px 24px;
+      border-top: 1px solid var(--border);
+    }
+    section:first-of-type { border-top: none; }
+
+    .section-label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--fg-dim);
+      letter-spacing: 0.08em;
+      text-transform: lowercase;
+      margin-bottom: 18px;
+    }
+    .section-label .num { color: var(--accent); }
+    .section-title {
+      font-size: clamp(28px, 4vw, 38px);
+      margin-bottom: 14px;
+      line-height: 1.15;
+    }
+    .section-lead {
+      color: var(--fg-muted);
+      max-width: 64ch;
+      margin-bottom: 48px;
+      font-size: 16px;
+    }
+
+    /* Hero */
+    .hero { padding-top: 120px; padding-bottom: 80px; }
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      padding: 6px 12px;
+      border: 1px solid var(--accent);
+      background: var(--accent-dim);
+      border-radius: 999px;
+      margin-bottom: 24px;
+    }
+    .hero-eyebrow .dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-glow);
+      animation: pulse 2.4s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.45; }
+    }
+    .hero-title {
+      font-size: clamp(40px, 6.5vw, 68px);
+      line-height: 1.05;
+      margin-bottom: 24px;
+      letter-spacing: -0.035em;
+    }
+    .hero-title .gradient {
+      background: linear-gradient(135deg, var(--fg) 30%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-lead {
+      color: var(--fg-muted);
+      font-size: clamp(16px, 1.6vw, 18px);
+      max-width: 62ch;
+      margin-bottom: 36px;
+    }
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .stat {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: rgba(255, 255, 255, 0.015);
+    }
+    .stat .num {
+      font-family: var(--font-display);
+      font-size: 22px;
+      color: var(--fg);
+      font-weight: 700;
+    }
+    .stat .label {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--fg-muted);
+      letter-spacing: 0.02em;
+    }
+
+    /* Strengths */
+    .grid-strengths {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 720px) { .grid-strengths { grid-template-columns: 1fr; } }
+    .card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.015), transparent);
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-2px);
+    }
+    .card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px; height: 36px;
+      border-radius: 8px;
+      background: var(--accent-dim);
+      color: var(--accent);
+      margin-bottom: 18px;
+      border: 1px solid rgba(16, 185, 129, 0.25);
+    }
+    .card-icon svg { width: 18px; height: 18px; }
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+    .card p {
+      color: var(--fg-muted);
+      font-size: 15px;
+      margin: 0;
+    }
+
+    /* Skills */
+    .skills-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .skill-row {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 24px;
+      align-items: baseline;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--border);
+    }
+    .skill-row:last-child { border-bottom: none; padding-bottom: 0; }
+    @media (max-width: 720px) {
+      .skill-row { grid-template-columns: 1fr; gap: 12px; }
+    }
+    .skill-cat {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--fg-muted);
+      letter-spacing: 0.02em;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: var(--fg);
+      background: rgba(255, 255, 255, 0.02);
+      transition: border-color 0.2s ease, color 0.2s ease;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 28px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 6px; top: 6px; bottom: 6px;
+      width: 1px;
+      background: linear-gradient(to bottom, var(--border-strong), var(--border) 30%, transparent);
+    }
+    .role {
+      position: relative;
+      padding: 0 0 36px 0;
+    }
+    .role:last-child { padding-bottom: 0; }
+    .role::before {
+      content: "";
+      position: absolute;
+      left: -28px;
+      top: 8px;
+      width: 13px; height: 13px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 2px solid var(--accent);
+      box-shadow: 0 0 0 4px var(--bg);
+    }
+    .role-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+    .role-title {
+      font-family: var(--font-display);
+      font-weight: 600;
+      font-size: 17px;
+      color: var(--fg);
+      letter-spacing: -0.01em;
+    }
+    .role-employer {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--fg-dim);
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+    }
+    .role-tenure {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--fg-dim);
+    }
+    .role ul {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      color: var(--fg-muted);
+      font-size: 15px;
+    }
+    .role ul li { margin-bottom: 6px; }
+    .role ul li::marker { color: var(--accent); }
+
+    /* Projects */
+    .grid-projects {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+    @media (max-width: 720px) { .grid-projects { grid-template-columns: 1fr; } }
+    .project {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      transition: border-color 0.25s ease;
+      display: flex; flex-direction: column;
+    }
+    .project:hover { border-color: var(--border-strong); }
+    .project-tag {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--accent);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .project h3 {
+      font-size: 18px;
+      margin-bottom: 12px;
+      letter-spacing: -0.01em;
+    }
+    .project ul {
+      margin: 0;
+      padding-left: 16px;
+      color: var(--fg-muted);
+      font-size: 14.5px;
+      line-height: 1.6;
+    }
+    .project ul li { margin-bottom: 5px; }
+    .project ul li::marker { color: var(--accent); }
+
+    /* Footer */
+    footer {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-meta {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--fg-dim);
+    }
+    .footer-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      color: var(--fg-muted);
+      padding: 8px 14px;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      transition: border-color 0.2s ease, color 0.2s ease, background 0.2s ease;
+    }
+    .footer-link:hover { color: var(--accent); border-color: var(--accent); background: var(--accent-dim); }
+    .footer-link svg { width: 14px; height: 14px; }
+
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .hero-eyebrow .dot { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <nav class="nav" aria-label="Primary">
+    <div class="nav-inner">
+      <div class="brand"><b>~</b>/portfolio<span style="color: var(--accent);">_</span></div>
+      <div class="nav-links">
+        <a href="#strengths">Strengths</a>
+        <a href="#skills">Skills</a>
+        <a href="#career">Career</a>
+        <a href="#projects">Projects</a>
+        <a class="nav-cta" href="https://github.com/xx-zhang" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+          </svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <section class="hero" id="top">
+    <div class="hero-eyebrow"><span class="dot"></span>open to interesting problems</div>
+    <h1 class="hero-title">
+      Senior engineer shipping <span class="gradient">LLM systems</span> in production —
+      grounded in backend architecture and cybersecurity.
+    </h1>
+    <p class="hero-lead">
+      I build the engineering substrate real AI products need: agent and RAG pipelines,
+      fine-tuned and accelerated model serving, and the distributed backends that hold it all
+      together. Deepest scar tissue at the intersection of LLMs and security operations.
+    </p>
+    <div class="stats">
+      <div class="stat"><span class="num">~10</span><span class="label">yrs · backend &amp; systems</span></div>
+      <div class="stat"><span class="num">~3</span><span class="label">yrs · applied LLM &amp; agents</span></div>
+      <div class="stat"><span class="num">~7</span><span class="label">yrs · cybersecurity R&amp;D</span></div>
+    </div>
+  </section>
+
+  <section id="strengths" class="reveal">
+    <div class="section-label"><span class="num">01</span> / strengths</div>
+    <h2 class="section-title">What I focus on</h2>
+    <p class="section-lead">
+      Four capability areas I operate in daily — chosen because real LLM products need all of
+      them simultaneously, not just the modeling layer.
+    </p>
+    <div class="grid-strengths">
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+        </div>
+        <h3>LLM Application Delivery</h3>
+        <p>End-to-end LLM agent and RAG construction. Day-to-day with LangChain, LlamaIndex, and MCP — strong prompt engineering, function calling, and orchestration of multi-step AI workflows.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h2"/><path d="M20 12h2"/><path d="M12 2v2"/><path d="M12 20v2"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+        </div>
+        <h3>Model Fine-tuning &amp; Serving</h3>
+        <p>Solid Transformer internals. Hands-on SFT and RLHF on open models like Qwen and Llama. Production inference with vLLM — KV cache and PagedAttention for high-throughput, low-latency serving.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><path d="M6 6h.01"/><path d="M6 18h.01"/></svg>
+        </div>
+        <h3>Backend &amp; Distributed Systems</h3>
+        <p>~10 years building backends in Python and Go. Independent architecture of high-concurrency systems with Django, FastAPI, Celery, Kafka, Redis, and Milvus — the substrate AI products run on.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
+        </div>
+        <h3>AI &times; Security</h3>
+        <p>Years operating where AI meets cybersecurity: risk analysis, automated vulnerability discovery, malicious-traffic intent classification with BERT and LLMs, and AI-driven security operations.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="section-label"><span class="num">02</span> / skills</div>
+    <h2 class="section-title">Technical surface</h2>
+    <p class="section-lead">
+      Tools I reach for without thinking. Grouped by layer — modeling, application, infrastructure,
+      and the security domain context that informs all of them.
+    </p>
+    <div class="skills-list">
+      <div class="skill-row">
+        <div class="skill-cat">Operating Systems</div>
+        <div class="chip-row">
+          <span class="chip">Linux · 10+ yrs</span>
+          <span class="chip">Docker / Kubernetes · 5+ yrs</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Languages</div>
+        <div class="chip-row">
+          <span class="chip">Python · expert</span>
+          <span class="chip">Go</span>
+          <span class="chip">C++</span>
+          <span class="chip">Rust</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">AI Frameworks</div>
+        <div class="chip-row">
+          <span class="chip">PyTorch</span>
+          <span class="chip">HuggingFace</span>
+          <span class="chip">LangChain</span>
+          <span class="chip">LlamaIndex</span>
+          <span class="chip">vLLM</span>
+          <span class="chip">PEFT</span>
+          <span class="chip">MCP / Skills</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Models &amp; Algorithms</div>
+        <div class="chip-row">
+          <span class="chip">Qwen</span>
+          <span class="chip">Llama 2 / 3</span>
+          <span class="chip">BERT</span>
+          <span class="chip">RAG</span>
+          <span class="chip">Intent Classification</span>
+          <span class="chip">RLHF</span>
+          <span class="chip">Knowledge Graphs</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Backend &amp; Architecture</div>
+        <div class="chip-row">
+          <span class="chip">Django</span>
+          <span class="chip">FastAPI</span>
+          <span class="chip">Celery</span>
+          <span class="chip">RPC</span>
+          <span class="chip">RESTful APIs</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Data Stores</div>
+        <div class="chip-row">
+          <span class="chip">Milvus / Faiss</span>
+          <span class="chip">Elasticsearch</span>
+          <span class="chip">Kafka</span>
+          <span class="chip">Redis</span>
+          <span class="chip">MySQL</span>
+          <span class="chip">ClickHouse</span>
+        </div>
+      </div>
+      <div class="skill-row">
+        <div class="skill-cat">Security Domains</div>
+        <div class="chip-row">
+          <span class="chip">AI red / blue teaming</span>
+          <span class="chip">Automated risk control</span>
+          <span class="chip">Malicious-traffic detection</span>
+          <span class="chip">Vulnerability research</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="career" class="reveal">
+    <div class="section-label"><span class="num">03</span> / career</div>
+    <h2 class="section-title">Career highlights</h2>
+    <p class="section-lead">
+      Roles described by domain and scope rather than by employer. The arc moves from
+      data-driven security operations into AI-native security and applied LLM systems.
+    </p>
+    <div class="timeline">
+      <div class="role">
+        <div class="role-meta">
+          <div class="role-title">AI Application Engineer · Cloud WAF Intelligent Operations</div>
+          <span class="role-employer">Major Cloud Platform</span>
+          <span class="role-tenure">~1 yr · most recent</span>
+        </div>
+        <ul>
+          <li>Built an LLM-driven automated security-ops system: Qwen-class open models classify malicious-traffic intent; an agent workflow auto-filters false positives and surfaces missed detections.</li>
+          <li>Closed-loop automated rule generation: an LLM-backed rule reasoning engine ingests WAF logs and proposes detection regex and threshold suggestions for the response pipeline.</li>
+          <li>Productionized model serving with vLLM for inference acceleration and GPU memory optimization, supporting real-time analysis over large-scale traffic.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <div class="role-meta">
+          <div class="role-title">Customer Success / Business Operations Lift</div>
+          <span class="role-employer">Major Cloud Platform</span>
+          <span class="role-tenure">~2 yrs</span>
+        </div>
+        <ul>
+          <li>Led an enterprise RAG knowledge assistant integrating dozens of product wikis, FAQs, and official docs — high-accuracy automated Q&amp;A with LangChain on a domestic foundation model.</li>
+          <li>Built a vertical security knowledge graph (UIE + graph DB) and tuned embeddings + reranking; complex-intent product answer accuracy reached 85%+.</li>
+          <li>Wired LLM capability into the ticket pipeline: automated extraction of key fields, churn-risk scoring, best-practice report generation; resolved 300+ high-difficulty tickets.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <div class="role-meta">
+          <div class="role-title">AI &amp; Security Research Manager</div>
+          <span class="role-employer">Cybersecurity R&amp;D Vendor</span>
+          <span class="role-tenure">~3 yrs · team lead</span>
+        </div>
+        <ul>
+          <li>Led NLP for security: BERT-based semantic classification unified inconsistent alert taxonomies across multiple product lines and delivered DPI attack-class auto-decisioning.</li>
+          <li>Built the foundational knowledge graph: vulnerability databases, threat intel, and security events turned into graph structures consumed across product lines.</li>
+          <li>Core R&amp;D on a next-gen SOAR alert orchestration engine grounded in ATT&amp;CK; co-authored / led 7 granted invention patents in AI-assisted security operations.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <div class="role-meta">
+          <div class="role-title">Security Researcher</div>
+          <span class="role-employer">Network Technology Firm</span>
+          <span class="role-tenure">~6 mo</span>
+        </div>
+        <ul>
+          <li>Owned a large-scale log ingestion and enrichment pipeline; classical ML for traffic-probe feature extraction; cleansing and management of high-volume alert data.</li>
+          <li>Mapped low-level log behavior to high-level adversary intent via ATT&amp;CK, materially improving log readability and detection precision.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <div class="role-meta">
+          <div class="role-title">Senior Python Engineer · WAF Product Team</div>
+          <span class="role-employer">Web Security Vendor</span>
+          <span class="role-tenure">~1.5 yrs</span>
+        </div>
+        <ul>
+          <li>Productized a high-performance WAF engine end-to-end: deep customization of Modsecurity / Tengine, request-parameter filtering, ACL scheduling.</li>
+          <li>Designed the enterprise HA deployment story — software/hardware appliance forms, transparent proxy, active-passive failover, streaming log shipping and alerting.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <div class="role-meta">
+          <div class="role-title">Senior Backend Engineer</div>
+          <span class="role-employer">Security SaaS</span>
+          <span class="role-tenure">~1 yr</span>
+        </div>
+        <ul>
+          <li>Built site backend APIs and an incident-response platform on Django + Redis; designed an async high-concurrency push pipeline (Tornado + Redis).</li>
+          <li>Independently built a cross-endpoint log collection and audit platform with optimized complex-query retrieval.</li>
+        </ul>
+      </div>
+      <div class="role">
+        <div class="role-meta">
+          <div class="role-title">Data Operations &amp; Security Analyst</div>
+          <span class="role-employer">E-commerce</span>
+          <span class="role-tenure">~1 yr · earliest role</span>
+        </div>
+        <ul>
+          <li>Built business-log baselines: Python pipelines pulling from data warehouses and third-party platforms to model normal access and API health.</li>
+          <li>Mined anomalous behavior with clustering on access frequency, depth, temporal, and path features — surfacing scrapers, coupon-abuse rings, and order-padding patterns.</li>
+          <li>Closed the loop: anomalous IPs and behavioral signatures became security rules, driving rate limiting and malicious-traffic cleansing in production.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="reveal">
+    <div class="section-label"><span class="num">04</span> / projects</div>
+    <h2 class="section-title">Selected projects</h2>
+    <p class="section-lead">
+      Pieces of work I'm proud of — picked because each one stitched modeling, retrieval, and
+      production engineering together rather than living in a notebook.
+    </p>
+    <div class="grid-projects">
+      <div class="project">
+        <div class="project-tag">LLM · Security</div>
+        <h3>LLM-Powered Intelligent Traffic Cleansing Engine</h3>
+        <ul>
+          <li>Two-stage funnel: BERT for high-throughput pre-filtering (IP aggregation, /24 reputation scoring) handles low/medium-risk traffic.</li>
+          <li>Qwen 2.5 SFT-tuned on accumulated adjudication data — the teacher model reasons over URL payload semantics where regex breaks down.</li>
+          <li>False positives are deduplicated, stored, and fed back as training signal — seamless handoff between rule matching and LLM adjudication.</li>
+        </ul>
+      </div>
+      <div class="project">
+        <div class="project-tag">RAG · Agents</div>
+        <h3>Enterprise RAG Knowledge Assistant</h3>
+        <ul>
+          <li>Technical support bot grounded in massive internal documentation, on a domestic foundation LLM.</li>
+          <li>Stack: UIE + Faiss + LangChain + foundation LLM, end-to-end.</li>
+          <li>SBERT-based domain fine-tuning of the embedding model — large recall gains on industry-specific jargon.</li>
+          <li>Agent layer for extraction, intent classification, and multi-step reasoning; reward-aligned answer generation backed by the knowledge graph.</li>
+        </ul>
+      </div>
+      <div class="project">
+        <div class="project-tag">NLP · Security</div>
+        <h3>NLP-Driven Security Event Semantic Classifier</h3>
+        <ul>
+          <li>Solved fragmented naming and isolated semantics across heterogeneous security-vendor alerts.</li>
+          <li>BERT encoder for supervised text classification + CRF for intent recognition and NER.</li>
+          <li>Classifier output hooked into the internal knowledge graph and shipped as a detection-tooling engine consumed across product lines.</li>
+        </ul>
+      </div>
+      <div class="project">
+        <div class="project-tag">Systems · WAF</div>
+        <h3>High-Concurrency Productionized WAF Engine</h3>
+        <ul>
+          <li>Solo build, ~8 months end-to-end: research, rule optimization, backend, packaging.</li>
+          <li>Deep extension of Modsecurity + Tengine; complex policy distribution covering rate limiting, header limiting, and auth patches.</li>
+          <li>Full automation for Docker / binary deploys, service heartbeat, active-passive HA — the architecture muscle reused in later roles.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-meta mono">— built with restraint · open to applied LLM &amp; AI-security work</div>
+    <a class="footer-link" href="https://github.com/xx-zhang" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+      </svg>
+      github.com/xx-zhang
+    </a>
+  </footer>
+
+  <script>
+    // Reveal-on-scroll
+    (function () {
+      var els = document.querySelectorAll(".reveal");
+      if (!("IntersectionObserver" in window) || !els.length) {
+        els.forEach(function (el) { el.classList.add("visible"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            io.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -40px 0px" });
+      els.forEach(function (el) { io.observe(el); });
+    })();
+  </script>
+</body>
+</html>
